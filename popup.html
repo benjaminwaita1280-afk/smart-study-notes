@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Study Notes</title>
+    <style>
+        body {
+            width: 390px;
+            padding: 15px;
+            font-family: Arial, sans-serif;
+            color: #222;
+        }
+        h2 {
+            font-size: 22px;
+            color: #234a91;
+            margin-top: 0;
+        }
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        .section-header h3 {
+            margin: 0;
+            color: #234a91;
+        }
+        .badge {
+            background-color: #234a91;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 3px 8px;
+            border-radius: 12px;
+        }
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+        input, textarea, select {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 8px;
+            margin-top: 4px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        textarea {
+            height: 75px;
+            resize: vertical;
+        }
+        button {
+            width: 100%;
+            padding: 9px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 5px;
+            background-color: #234a91;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            opacity: 0.92;
+        }
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        .subject-row {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+        .subject-row select {
+            flex: 1;
+        }
+        .subject-row button {
+            width: auto;
+            margin-top: 4px;
+            padding: 8px 10px;
+            background-color: #2b7a78;
+            font-size: 12px;
+        }
+        #customSubjectBox {
+            display: none;
+            gap: 6px;
+            margin-top: 6px;
+        }
+        #customSubjectBox input {
+            margin-top: 0;
+            flex: 1;
+        }
+        #customSubjectBox button {
+            width: auto;
+            margin-top: 0;
+            padding: 8px 10px;
+            font-size: 12px;
+        }
+        #statusMessage {
+            text-align: center;
+            font-size: 13px;
+            min-height: 18px;
+            margin: 8px 0;
+        }
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 8px;
+        }
+        .toolbar button {
+            margin-top: 0;
+            font-size: 11px;
+            padding: 8px 6px;
+            flex: 1;
+        }
+        #aiTutorToggle {
+            background-color: #1e88e5;
+        }
+        #flashcardToggle {
+            background-color: #5c3d99;
+        }
+        #quizModeToggle {
+            background-color: #0d6efd;
+        }
+        #exportButton {
+            background-color: #2b7a78;
+        }
+        #importButton {
+            background-color: #d97706;
+        }
+        .filter-group {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+        .filter-group input {
+            flex: 1.4;
+        }
+        .filter-group select {
+            flex: 1;
+        }
+        /* AI Study Tutor Styling */
+        #aiTutorContainer {
+            display: none;
+            border: 2px solid #1e88e5;
+            border-radius: 8px;
+            padding: 10px;
+            background-color: #f4f9ff;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+        .ai-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .ai-header strong {
+            color: #1565c0;
+            font-size: 14px;
+        }
+        .ai-header button {
+            width: auto;
+            margin-top: 0;
+            padding: 4px 8px;
+            font-size: 11px;
+            background-color: #455a64;
+        }
+        #apiKeyBox {
+            display: none;
+            background-color: #e3f2fd;
+            padding: 8px;
+            border-radius: 5px;
+            margin-bottom: 8px;
+        }
+        #apiKeyBox small {
+            display: block;
+            font-size: 11px;
+            color: #333;
+            margin-bottom: 4px;
+        }
+        .api-row {
+            display: flex;
+            gap: 5px;
+        }
+        .api-row input {
+            margin-top: 0;
+            flex: 1;
+            font-size: 12px;
+        }
+        .api-row button {
+            width: auto;
+            margin-top: 0;
+            padding: 6px 10px;
+            font-size: 12px;
+            background-color: #2e7d32;
+        }
+        #chatMessages {
+            height: 170px;
+            overflow-y: auto;
+            background-color: #ffffff;
+            border: 1px solid #cfd8dc;
+            border-radius: 5px;
+            padding: 8px;
+            margin-bottom: 8px;
+            font-size: 12.5px;
+            line-height: 1.4;
+        }
+        .chat-msg {
+            margin-bottom: 8px;
+            padding: 6px 8px;
+            border-radius: 6px;
+            white-space: pre-wrap;
+        }
+        .user-msg {
+            background-color: #e3f2fd;
+            color: #0d47a1;
+            text-align: right;
+            margin-left: 25px;
+        }
+        .ai-msg {
+            background-color: #f1f8e9;
+            color: #1b5e20;
+            margin-right: 25px;
+        }
+        .ai-quick-actions {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 6px;
+        }
+        .ai-quick-actions button {
+            margin-top: 0;
+            padding: 6px;
+            font-size: 11px;
+            background-color: #5c3d99;
+        }
+        #generateQaBox {
+            display: none;
+            background-color: #ede7f6;
+            padding: 8px;
+            border-radius: 5px;
+            margin-bottom: 8px;
+        }
+        #generateQaBox textarea {
+            height: 65px;
+            margin-top: 0;
+            font-size: 12px;
+        }
+        #generateQaBox button {
+            margin-top: 6px;
+            padding: 7px;
+            font-size: 12px;
+            background-color: #5c3d99;
+        }
+        .chat-input-row {
+            display: flex;
+            gap: 5px;
+        }
+        .chat-input-row input {
+            margin-top: 0;
+            flex: 1;
+            font-size: 12px;
+        }
+        .chat-input-row button {
+            width: auto;
+            margin-top: 0;
+            padding: 8px 12px;
+            font-size: 12px;
+            background-color: #1e88e5;
+        }
+        /* Quiz Container Styling */
+        #quizContainer {
+            display: none;
+            border: 2px solid #0d6efd;
+            border-radius: 8px;
+            padding: 12px;
+            background-color: #f0f6ff;
+            margin-top: 10px;
+        }
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: bold;
+            color: #0d6efd;
+            margin-bottom: 8px;
+        }
+        .quiz-subject {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #555;
+            font-weight: bold;
+        }
+        .quiz-question {
+            font-size: 15px;
+            font-weight: bold;
+            margin: 8px 0;
+        }
+        .quiz-answer {
+            display: none;
+            background-color: #ffffff;
+            border-left: 4px solid #2e7d32;
+            padding: 8px;
+            margin: 8px 0;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+        .quiz-controls {
+            display: flex;
+            gap: 6px;
+            margin-top: 8px;
+        }
+        .quiz-controls button {
+            margin-top: 0;
+            font-size: 12px;
+            padding: 8px;
+        }
+        /* Saved Note Cards */
+        .note-card {
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            padding: 10px;
+            margin-top: 10px;
+            background-color: #f9fafc;
+        }
+        .note-card h4 {
+            margin: 0 0 6px 0;
+            font-size: 13px;
+            color: #234a91;
+            text-transform: uppercase;
+        }
+        .note-card p {
+            margin: 6px 0;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+        .card-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 8px;
+        }
+        .card-actions button {
+            width: auto;
+            margin-top: 0;
+            padding: 6px 10px;
+            font-size: 12px;
+        }
+        /* Dark Mode & UI Polish */
+body {
+  background-color: #f8fafc;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.theme-btn {
+  width: auto !important;
+  flex-shrink: 0;
+  background: #ffffff;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+
+body.dark-mode {
+  background-color: #0f172a;
+  color: #f1f5f9;
+}
+
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode label {
+  color: #93c5fd;
+}
+
+body.dark-mode .theme-btn {
+  background: #1e293b;
+  color: #f1f5f9;
+  border-color: #334155;
+}
+
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+  background-color: #1e293b;
+  color: #f1f5f9;
+  border-color: #334155;
+}
+
+body.dark-mode .note-card,
+body.dark-mode .ai-box,
+body.dark-mode .chat-messages {
+  background-color: #1e293b;
+  color: #f1f5f9;
+  border-color: #334155;
+}
+
+body.dark-mode .bot-msg {
+  background-color: #1e3a2f;
+  color: #e2e8f0;
+}
+
+button {
+  border-radius: 8px;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+
+button:hover {
+  opacity: 0.92;
+}
+/* Fix popup height so chat input never gets cut off */
+body {
+  width: 380px;
+  max-height: 580px;
+  overflow-y: auto;
+}
+
+/* Dark Mode for the Gemini AI Study Tutor Box */
+body.dark-mode #aiTutorPanel,
+body.dark-mode .ai-tutor-panel {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f1f5f9 !important;
+}
+
+/* Scrollable Chat Container */
+#chatMessages {
+  max-height: 170px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  scroll-behavior: smooth;
+}
+
+body.dark-mode #chatMessages {
+  background-color: #0f172a !important;
+  border-color: #334155 !important;
+}
+
+/* Chat Bubbles (Matching your popup.js classes) */
+.chat-msg {
+  padding: 8px 10px;
+  border-radius: 8px;
+  max-width: 88%;
+  word-wrap: break-word;
+  font-size: 13px;
+}
+
+body.dark-mode .ai-msg {
+  background-color: #1e293b !important;
+  color: #e2e8f0 !important;
+  border: 1px solid #334155;
+}
+
+.user-msg {
+  align-self: flex-end;
+  background-color: #2563eb;
+  color: #ffffff;
+}
+
+
+    </style>
+</head>
+<body>
+    <div class="section-header" style="justify-content: space-between; align-items: center; margin-bottom: 12px;">
+       <h2 style="margin: 0; white-space: nowrap;">Smart Study Notes</h2>
+       <button type="button" id="themeToggleBtn" class="theme-btn" title="Toggle Dark Mode">🌙</button>
+    </div>
+
+
+
+    <label for="subject">Subject</label>
+     <div class="subject-row">
+         <select id="subject"></select>
+        <button type="button" id="toggleAddSubject" title="Add a custom subject">+ Add</button>
+        <button type="button" id="deleteSubjectBtn" style="background-color: #d32f2f; color: #ffffff;" title="Delete selected subject">- Delete</button>
+    </div>
+
+
+    <div id="customSubjectBox">
+        <input type="text" id="newSubjectInput" placeholder="Enter new subject name...">
+        <button type="button" id="saveSubjectButton" style="background-color:#2e7d32;">Save</button>
+        <button type="button" id="cancelSubjectButton" style="background-color:#757575;">X</button>
+    </div>
+
+    <label for="question">Question or Topic</label>
+    <input type="text" id="question" placeholder="e.g., What is a variable?">
+
+    <label for="answer">Notes or Answers</label>
+    <textarea id="answer" placeholder="Write your notes or answers here..."></textarea>
+
+    <button id="saveButton">Save Note</button>
+    <button id="updateButton" style="display:none; background-color:#2e7d32;">Update Note</button>
+    <button id="cancelButton" style="display:none; background-color:#757575;">Cancel Edit</button>
+    <p id="statusMessage"></p>
+
+    <div class="section-header">
+        <h3>My Saved Notes</h3>
+        <span id="noteCount" class="badge">0 notes</span>
+    </div>
+
+    <div class="toolbar">
+        <button id="aiTutorToggle">AI Tutor</button>
+        <button id="flashcardToggle">Flashcard: OFF</button>
+        <button id="quizModeToggle">Quiz Mode</button>
+        <button id="exportButton">Export</button>
+        <button id="importButton">Import</button>
+        <input type="file" id="importFileInput" accept=".json" style="display:none;">
+    </div>
+
+    <div id="aiTutorContainer">
+        <div class="ai-header">
+            <strong>Gemini AI Study Tutor</strong>
+            <div>
+                <button type="button" id="toggleApiKeyBtn">API Key</button>
+                <button type="button" id="closeAiTutorBtn" style="background-color:#c62828;">Close</button>
+            </div>
+        </div>
+
+        <div id="apiKeyBox">
+            <small>Paste your free Google AI Studio Gemini API Key:</small>
+            <div class="api-row">
+                <input type="password" id="geminiApiKeyInput" placeholder="AIzaSy...">
+                <button type="button" id="saveApiKeyBtn">Save</button>
+            </div>
+        </div>
+
+        <div class="ai-quick-actions">
+            <button type="button" id="toggleGenerateQaBtn">+ Generate Q&A from Text</button>
+            <button type="button" id="explainSimpleBtn" style="background-color:#00838f;">Explain Topic Simply</button>
+        </div>
+
+        <div id="generateQaBox">
+            <textarea id="rawLectureText" placeholder="Paste a paragraph of lecture notes here to auto-generate Q&A flashcards..."></textarea>
+            <button type="button" id="runGenerateQaBtn">Create & Save Flashcards</button>
+        </div>
+
+        <div id="chatMessages">
+            <div class="chat-msg ai-msg">Hi! I can answer questions using your saved notes, explain difficult topics simply, or turn pasted text into flashcards.</div>
+        </div>
+
+        <div class="chat-input-row">
+            <input type="text" id="chatInput" placeholder="Ask about your notes or a topic...">
+            <button type="button" id="sendChatBtn">Ask</button>
+        </div>
+    </div>
+
+    <div class="filter-group">
+        <input type="text" id="searchInput" placeholder="Search questions or notes...">
+        <select id="filterSubject"></select>
+    </div>
+
+    <div id="quizContainer">
+        <div class="quiz-header">
+            <span id="quizProgress">Question 1 of 5</span>
+            <span id="quizScore">Score: 0</span>
+        </div>
+        <div id="quizSubject" class="quiz-subject">Subject</div>
+        <div id="quizQuestion" class="quiz-question">Question text</div>
+        <div id="quizAnswer" class="quiz-answer">Answer text</div>
+
+        <button id="quizRevealBtn" style="background-color:#5c3d99;">Show Answer</button>
+
+        <div id="quizGradeButtons" class="quiz-controls" style="display:none;">
+            <button id="quizCorrectBtn" style="background-color:#2e7d32;">I Got It Right</button>
+            <button id="quizWrongBtn" style="background-color:#c62828;">Missed It</button>
+        </div>
+
+        <div id="quizEndButtons" class="quiz-controls" style="display:none;">
+            <button id="quizRestartBtn" style="background-color:#0d6efd;">Shuffle & Retry</button>
+            <button id="quizExitBtn" style="background-color:#757575;">Exit Quiz</button>
+        </div>
+    </div>
+
+    <div id="noteList">
+        <p>No notes saved yet.</p>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

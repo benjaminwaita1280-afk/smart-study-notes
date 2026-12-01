@@ -1,0 +1,21 @@
+{
+  "name": "Smart Study Notes",
+  "short_name": "Study Notes",
+  "description": "Organize study notes by subject, revise with flashcards and quizzes, and study with Gemini AI.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "icons/icon128.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon300.png",
+      "sizes": "300x300",
+      "type": "image/png"
+    }
+  ]
+}
