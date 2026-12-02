@@ -4,12 +4,12 @@ const ASSETS = [
   './index.html',
   './popup.js',
   './manifest.webmanifest',
-  './icons/icon128.png'
+  'icon128.png'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+    caches.open(smart-stdy-notes-pwa-v2).then((cache) => cache.addAll(ASSETS))
   );
 });
 
