@@ -48,8 +48,7 @@ if (typeof chrome === 'undefined' || !chrome.storage || !chrome.storage.local) {
 const DEFAULT_SUBJECTS = [
     "Programming", 
     "PC security and privacy",
-    "HTML programming",
-    "Other"
+    "HTML programming",
 ];
 
 const GEMINI_MODEL = "gemini-3.5-flash-lite";
