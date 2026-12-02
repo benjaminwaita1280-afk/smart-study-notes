@@ -46,16 +46,9 @@ if (typeof chrome === 'undefined' || !chrome.storage || !chrome.storage.local) {
 }
 
 const DEFAULT_SUBJECTS = [
-    "Programming",
-    "Logical functions",
+    "Programming", 
     "PC security and privacy",
-    "Computer systems",
-    "HTML programming",
-    "CSS programming",
-    "JavaScript programming",
-    "Communication skills",
-    "HIV and AIDS",
-    "Analytical methods of computing",
+    "HTML programming",
     "Other"
 ];
 
